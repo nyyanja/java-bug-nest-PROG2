@@ -1,15 +1,31 @@
 package employee_management;
 
-/**
- * TODO : a department is a collection of employees. It has a name and a set of employees in it.
- */
+import java.util.HashSet;
+import java.util.Set;
+
 public class Department {
-    /**
-     * TODO : Employees should never ever be duplicated in a single department.
-     * Please check if it already exists in the department before inserting if need be. Duplicate
-     * here means : their employee id and name are the same.
-     *
-     * TODO : for our HR officer, give a function to show all details about employees, including
-     * their pay.
-     */
+    private String name;
+    private Set<Employee> employees;
+
+    public Department(String name) {
+        this.name = name;
+        this.employees = new HashSet<>();
+    }
+
+    public boolean addEmployee(Employee employee) {
+        if (employees.contains(employee)) {
+            System.out.println("Employé déjà présent dans le département.");
+            return false;
+        } else {
+            employees.add(employee);
+            return true;
+        }
+    }
+
+    public void showEmployeeDetails() {
+        System.out.println("Département : " + name);
+        for (Employee e : employees) {
+            System.out.println(e);
+        }
+    }
 }
